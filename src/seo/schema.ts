@@ -1,3 +1,5 @@
+import { SITE_URL } from "./site";
+
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
@@ -5,7 +7,7 @@ export function localBusinessSchema() {
     name: "Hodiy Avto",
     description:
       "Toshkentdagi professional avtomobil sotuv markazi. Sifatli tekshirilgan avtomobillarni eng yaxshi narxda taklif qilamiz.",
-    url: "https://hodiyavto.uz",
+    url: SITE_URL,
     telephone: "+998 90 123 45 67",
     email: "info@hodiyavto.uz",
     address: {
@@ -15,7 +17,7 @@ export function localBusinessSchema() {
       addressCountry: "UZ",
     },
     openingHours: "Mo-Sa 09:00-18:00",
-    image: "https://hodiyavto.uz/logo.png",
+    image: `${SITE_URL}/logo.png`,
     priceRange: "$5000 - $150000",
   };
 }

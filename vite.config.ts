@@ -3,8 +3,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { handleAdminRequest } from './api/admin/_handler'
-import type { ServerEnv } from './api/admin/_auth'
+import { handleAdminRequest } from './api/admin/_handler.ts'
+import type { ServerEnv } from './api/admin/_auth.ts'
 
 // Mahalliy `vite dev` va `vite preview` ham /api/admin/* ni bajaradi.
 // Ishlab chiqarishda esa Vercel serverless funksiyalari ishlaydi.
@@ -74,17 +74,18 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.png', 'logo.png', 'logo-dark.webp', 'logo-light.webp'],
+        includeAssets: ['favicon.png', 'logo.png', 'logo-dark.webp', 'logo-light.webp', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           name: 'Hodiy Avto',
           short_name: 'Hodiy Avto',
           description: 'Toshkent Avtomobil Sotuv Markazi',
+          lang: 'uz',
           theme_color: '#ffffff',
           background_color: '#ffffff',
           display: 'standalone',
           icons: [
-            { src: '/logo.png', sizes: '512x512', type: 'image/png' },
-            { src: '/favicon.png', sizes: '192x192', type: 'image/png' },
+            { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           ],
         },
       }),

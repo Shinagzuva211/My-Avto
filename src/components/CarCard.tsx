@@ -46,7 +46,7 @@ export default function CarCard({ car }: CarCardProps) {
                     {t("car.year")}: {car.year}
                 </div>
                 <div className="car-price2">
-                    <BiDollar />{car.price}
+                    <BiDollar />{car.price.toLocaleString("ru-RU")}
                 </div>
                 <Link to={`/cars/${car.id}`}>
                     <button className="view">{t("car.details")}</button>

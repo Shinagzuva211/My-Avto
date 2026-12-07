@@ -87,7 +87,8 @@
       "submit": "Xabar yuborish",
       "consent": "Formani yuborish orqali siz bizning menejerimiz siz bilan bog'lanishiga rozilik bildirasiz."
     },
-    "success": "✓ Xabaringiz qabul qilindi. Tez orada siz bilan bog'lanamiz."
+    "success": "✓ Xabaringiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
+    "error": "Xabar yuborilmadi. Iltimos, qayta urinib ko'ring."
   },
   "footer": {
     "about": "Hodiy Avto — sifatli va tekshirilgan avtomobillarni taqdim etuvchi ishonchli avtosalon.",
@@ -163,6 +164,8 @@
     "featuresPlaceholder": "Masalan: ABS, Konditsioner, O'rindiq isitish, Parktronik, Kamerali ko'rinish",
     "commaSeparated": "vergul bilan ajratib yozing",
     "status": "Holati",
+    "statusAvailable": "Sotuvda",
+    "statusSold": "Sotilgan",
     "orderNow": "Buyurtma berish",
     "orderSuccess": "Buyurtmangiz qabul qilindi!",
     "orderError": "Buyurtma yuborishda xatolik yuz berdi. Qaytadan urinib ko'ring",
@@ -228,7 +231,7 @@
     "year": "Yil",
     "price": "Narx ($)",
     "fuel": "Yoqilg'i",
-    "transmissio": "Uzatmalar",
+    "transmission": "Uzatmalar",
     "mileage": "Yurgan (km)",
     "color": "Rang",
     "engine": "Dvigatel",
@@ -271,7 +274,15 @@
     "confirm": "Tasdiqlash",
     "search": "Qidirish",
     "filter": "Filtrlash",
+    "sort": "Saralash",
+    "defaultSort": "Standart",
+    "priceLowToHigh": "Narx: arzondan qimmatga",
+    "priceHighToLow": "Narx: qimmatdan arzonga",
+    "oldToNew": "Yil: eskidan yangiga",
+    "newToOld": "Yil: yangidan eskiga",
     "resetFilter": "Filterni asliga qaytarish",
+    "clearFilters": "Tozalash",
+    "carsFound": "{{count}} ta mashina topildi",
     "apply": "Qo'llash",
     "language": "Til",
     "uzbek": "UZ",

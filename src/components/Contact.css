@@ -198,6 +198,19 @@
     margin-bottom: 10px;
 }
 
+.error-message {
+    grid-column: 1 / 3;
+    padding: 16px 20px;
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 12px;
+    color: #c62828;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
 .meeting{
     padding: 10px 0;
     display: flex;
@@ -219,7 +232,8 @@
     .contact-form textarea,
     .contact-form button,
     .contact-form p,
-    .contact-form .success-message {
+    .contact-form .success-message,
+    .contact-form .error-message {
         grid-column: auto;
     }
 

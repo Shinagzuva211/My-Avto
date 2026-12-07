@@ -6,11 +6,22 @@ import { FavoritesContext } from "./favorites-context";
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<Car[]>(() => {
     const stored = localStorage.getItem("favorites");
-    return stored ? JSON.parse(stored) : [];
+    if (!stored) return [];
+    try {
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      localStorage.removeItem("favorites");
+      return [];
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
+    try {
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+    } catch {
+      // localStorage to'la yoki mavjud emas — sahifa ishlashda davom etadi.
+    }
   }, [favorites]);
 
   const toggleFavorite = (car: Car) => {
@@ -24,11 +35,11 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const isFavorite = (id: number) => {
+  const isFavorite = (id: number | string) => {
     return favorites.some((c) => c.id === id);
   };
 
-  const removeFromFavorites = (id: number) => {
+  const removeFromFavorites = (id: number | string) => {
     setFavorites((prev) => prev.filter((c) => c.id !== id));
   };
 

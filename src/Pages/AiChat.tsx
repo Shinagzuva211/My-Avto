@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { IoSend } from "react-icons/io5"
-import { fetchWithRetry } from "../utils/api"
+import { API_URL, fetchWithRetry } from "../utils/api"
 import BackButton from "../components/BackButton"
 import SEO from "../seo/SEO"
 import "./AiChat.css"
@@ -41,7 +41,7 @@ export default function AiChat() {
         setLoading(true)
 
         try {
-            const data = await fetchWithRetry(`${import.meta.env.VITE_API_URL}/ai`, {
+            const data = await fetchWithRetry(`${API_URL}/ai`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ prompt }),
@@ -63,7 +63,7 @@ export default function AiChat() {
             <SEO
                 title={t("aiChat.title") + " — Hodiy Avto"}
                 description={t("aiChat.subtitle")}
-                url="https://hodiyavto.uz/ai-chat"
+                url="/ai-chat"
                 image="/logo.png"
                 type="website"
                 locale="uz_UZ"

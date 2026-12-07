@@ -27,7 +27,7 @@ export default function NotFound() {
             <SEO
                 title={t("notFound.title") + " — Hodiy Avto"}
                 description={t("notFound.description")}
-                url="https://hodiyavto.uz/404"
+                url="/404"
                 image="/logo.png"
                 type="website"
                 locale="uz_UZ"

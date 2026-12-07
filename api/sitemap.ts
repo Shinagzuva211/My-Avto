@@ -1,5 +1,8 @@
-const SITE = "https://hodiyavto.uz";
-const SITE_RU = SITE.replace("hodiyavto.uz", "hodiyavto.ru");
+const SITE = (
+  process.env.VITE_SITE_URL ||
+  process.env.SITE_URL ||
+  "https://hodiy-avto.vercel.app"
+).replace(/\/$/, "");
 
 type Car = {
   id?: string | number;
@@ -17,7 +20,6 @@ function urlEntry(path: string, priority: string, changefreq: string) {
   return `  <url>
     <loc>${SITE}${path}</loc>
     <xhtml:link rel="alternate" hreflang="uz-UZ" href="${SITE}${path}" />
-    <xhtml:link rel="alternate" hreflang="ru-RU" href="${SITE_RU}${path}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${path}" />
     <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
     <changefreq>${changefreq}</changefreq>

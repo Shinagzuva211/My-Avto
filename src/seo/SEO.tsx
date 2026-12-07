@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-
-const SITE_URL = "https://hodiyavto.uz";
+import { SITE_URL } from "./site";
 
 function toAbsoluteUrl(value: string): string {
-  if (/^https?:\/\//i.test(value)) return value;
+  if (value.startsWith("data:")) return `${SITE_URL}/logo.png`;
+  if (/^(https?:)?\/\//i.test(value)) return value;
   return `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
@@ -80,12 +80,6 @@ export default function SEO({
     hreflangUz.hreflang = "uz-UZ";
     hreflangUz.href = absoluteUrl;
     document.head.appendChild(hreflangUz);
-
-    const hreflangRu = document.createElement("link");
-    hreflangRu.rel = "alternate";
-    hreflangRu.hreflang = "ru-RU";
-    hreflangRu.href = absoluteUrl.replace("hodiyavto.uz", "hodiyavto.ru");
-    document.head.appendChild(hreflangRu);
 
     const hreflangXDefault = document.createElement("link");
     hreflangXDefault.rel = "alternate";

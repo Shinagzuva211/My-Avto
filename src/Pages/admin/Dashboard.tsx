@@ -23,7 +23,7 @@ export default function Dashboard() {
   useEffect(() => {
     fetchAdmin(adminProxy("/cars"))
       .then((data: unknown) => setCars((data as Car[]).map((item) => ({ ...item, id: item.id ?? item._id }))))
-      .catch((err) => console.log(err))
+      .catch((err) => console.error(err))
   }, [])
 
   const totalCars = cars.length

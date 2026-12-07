@@ -10,11 +10,11 @@ import SEO from "../seo/SEO"
 import { carSchema } from "../seo/schema"
 import type { Car } from "../Types/car"
 import { useTranslation } from "react-i18next"
-import { fetchWithRetry } from "../utils/api"
+import { API_URL, fetchWithRetry } from "../utils/api"
 import CreditCalculator from "../components/CreditCalculator"
 
 type CarData = {
-  id: number
+  id: number | string
   brand: string
   model: string
   year: number
@@ -47,7 +47,7 @@ export default function CarDetails() {
       setLoading(true)
       setError(null)
       try {
-        const carData = await fetchWithRetry(`${import.meta.env.VITE_API_URL}/cars/${id}`) as CarData & { _id?: string }
+        const carData = await fetchWithRetry(`${API_URL}/cars/${id}`) as CarData & { _id?: string }
         setData({ ...carData, id: carData.id ?? carData._id })
       } catch (err) {
         setError(err instanceof Error ? err.message : "car.notFound")
@@ -61,7 +61,7 @@ export default function CarDetails() {
   const handleOrderSubmit = async (customerName: string) => {
     if (!data) return
     try {
-      await fetchWithRetry(`${import.meta.env.VITE_API_URL}/orders`, {
+      await fetchWithRetry(`${API_URL}/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -125,7 +125,7 @@ export default function CarDetails() {
       <SEO
         title={`${data.brand} ${data.model} — ${formatPrice(data.price)} | Hodiy Avto`}
         description={data.description || `${data.brand} ${data.model} — ${data.year}-yil ${formatPrice(data.price)} narxda. ${data.fuel} yoqilg'i, ${data.transmission || 'Avtomat'} uzatma.`}
-        url={`https://hodiyavto.uz/cars/${data.id}`}
+        url={`/cars/${data.id}`}
         image={data.image}
         type="product"
         locale="uz_UZ"

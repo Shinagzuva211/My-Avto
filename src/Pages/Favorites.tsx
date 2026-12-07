@@ -14,7 +14,7 @@ export default function Favorites() {
             <SEO
                 title={t("favorites.title") + " — Hodiy Avto"}
                 description={t("favorites.empty")}
-                url="https://hodiyavto.uz/favorites"
+                url="/favorites"
                 image="/logo.png"
                 type="website"
                 locale="uz_UZ"

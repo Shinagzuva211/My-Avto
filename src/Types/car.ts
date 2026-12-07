@@ -1,5 +1,5 @@
 export interface Car {
-    id: number
+    id: number | string
     _id?: string
     brand: string
     model: string
@@ -9,7 +9,7 @@ export interface Car {
     image: string
     condition: "new" | "used"
     description: string;
-    transmissio: string;
+    transmission: string;
     mileage: number;
     color: string;
     engine: string;

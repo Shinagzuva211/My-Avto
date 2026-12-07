@@ -10,8 +10,8 @@ type User = {
   joined?: string;
 };
 
-function getUserKey(u: User): string {
-  return u._id ?? u.id ?? u.email ?? Math.random().toString(36);
+function getUserKey(u: User, index: number): string {
+  return u._id ?? u.id ?? u.email ?? `user-${index}`;
 }
 
 export default function Users() {
@@ -65,7 +65,7 @@ export default function Users() {
             </thead>
             <tbody>
               {users.map((user, i) => (
-                <tr key={getUserKey(user)}>
+                <tr key={getUserKey(user, i)}>
                   <td>{i + 1}</td>
                   <td>{user.name ?? "-"}</td>
                   <td>{user.email ?? "-"}</td>

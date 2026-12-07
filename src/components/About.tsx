@@ -1,7 +1,6 @@
 import { FaCheck, FaHryvnia, FaPhoneAlt } from "react-icons/fa"
 import { FaBolt } from "react-icons/fa6"
 import "./About.css"
-import SEO from "../seo/SEO"
 import { useTranslation } from "react-i18next"
 
 export default function About() {
@@ -9,14 +8,6 @@ export default function About() {
 
   return (
     <>
-      <SEO
-        title={t("about.title") + " — Hodiy Avto"}
-        description={t("about.description")}
-        url="https://hodiyavto.uz/about"
-        image="/logo.png"
-        type="website"
-        locale="uz_UZ"
-      />
       <section className="about-section">
       <div className="about-container">
         <div className="about-content">

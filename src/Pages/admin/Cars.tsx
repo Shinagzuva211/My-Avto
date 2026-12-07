@@ -38,11 +38,11 @@ export default function Cars() {
     fetchAdmin(adminProxy("/cars"))
       .then((data) => {
         const allCars = (data as Car[]).map((item) => ({ ...item, id: item.id ?? item._id }))
-        setCars(allCars.filter((car) => car.status !== "sold"))
+        setCars(allCars)
         setLoading(false)
       })
       .catch((err) => {
-        console.log(err)
+        console.error(err)
         setLoading(false)
       })
   }, [])
@@ -54,7 +54,10 @@ export default function Cars() {
         setCars((prev) => prev.filter((car) => car.id !== id))
         removeFromFavorites(id)
       })
-      .catch((err) => console.log(err))
+      .catch((err) => {
+        console.error(err)
+        alert(t("common.error"))
+      })
   }
 
   const handleEditClick = (car: Car) => {
@@ -98,10 +101,20 @@ export default function Cars() {
       body: JSON.stringify(updatedCar),
     })
       .then((data) => {
-        setCars((prev) => prev.map((car) => (car.id === editingCar.id ? (data as Car) : car)))
+        const updated = (data ?? {}) as Partial<Car>
+        setCars((prev) =>
+          prev.map((car) =>
+            car.id === editingCar.id
+              ? { ...car, ...updated, id: updated.id ?? car.id }
+              : car
+          )
+        )
         setEditingCar(null)
       })
-      .catch((err) => console.log(err))
+      .catch((err) => {
+        console.error(err)
+        alert(t("common.error"))
+      })
   }
 
   return (
@@ -149,7 +162,7 @@ export default function Cars() {
                 <td>{car.fuel}</td>
                 <td>
                   <span className="status-badge" style={{ color: car.status === "sold" ? "var(--red)" : "var(--green)" }}>
-                    {t(car.status)}
+                    {t(car.status === "sold" ? "car.statusSold" : "car.statusAvailable")}
                   </span>
                 </td>
                 <td>
@@ -206,8 +219,8 @@ export default function Cars() {
                 <div className="form-group">
                   <label>{t("car.status")}</label>
                   <select name="status" value={form.status} onChange={handleChange}>
-                    <option value="available" selected={form.status === "available"}>Available</option>
-                    <option value="sold" selected={form.status === "sold"}>Sold</option>
+                    <option value="available">{t("car.statusAvailable")}</option>
+                    <option value="sold">{t("car.statusSold")}</option>
                   </select>
                 </div>
                 <div className="form-group">

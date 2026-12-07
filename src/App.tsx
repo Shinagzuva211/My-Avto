@@ -32,7 +32,6 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-    <AuthProvider>
       <UserAuthProvider>
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
@@ -47,9 +46,23 @@ export default function App() {
               <Route path="/ai-chat" element={<AiChat />} />
               <Route path="/login" element={<UserLogin />} />
 
-              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route
+                path="/admin/login"
+                element={
+                  <AuthProvider>
+                    <AdminLogin />
+                  </AuthProvider>
+                }
+              />
 
-              <Route path="/admin" element={<AdminLayout />}>
+              <Route
+                path="/admin"
+                element={
+                  <AuthProvider>
+                    <AdminLayout />
+                  </AuthProvider>
+                }
+              >
                 <Route index element={<Dashboard />} />
                 <Route path="cars" element={<Cars />} />
                 <Route path="add-car" element={<AddCar />} />
@@ -62,7 +75,6 @@ export default function App() {
           </Suspense>
         </BrowserRouter>
       </UserAuthProvider>
-    </AuthProvider>
     </ErrorBoundary>
   )
 }

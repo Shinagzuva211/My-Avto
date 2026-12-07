@@ -4,8 +4,8 @@ import type { Car } from "../Types/car"
 export interface CompareContextType {
   compareList: Car[]
   toggleCompare: (car: Car) => void
-  isInCompare: (id: number) => boolean
-  removeFromCompare: (id: number) => void
+  isInCompare: (id: number | string) => boolean
+  removeFromCompare: (id: number | string) => void
   clearCompare: () => void
 }
 

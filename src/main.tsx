@@ -8,12 +8,16 @@ import { CompareProvider } from "./context/CompareContext";
 import { Analytics } from "@vercel/analytics/react";
 import "./i18n";
 
+const isLocalhost =
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <FavoritesProvider>
       <CompareProvider>
         <App />
-        <Analytics />
+        {!isLocalhost && <Analytics />}
       </CompareProvider>
     </FavoritesProvider>
   </React.StrictMode>

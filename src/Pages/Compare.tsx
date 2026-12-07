@@ -11,7 +11,7 @@ const fields: { key: string; labelKey: string }[] = [
   { key: "year", labelKey: "compare.year" },
   { key: "price", labelKey: "compare.price" },
   { key: "fuel", labelKey: "compare.fuel" },
-  { key: "transmissio", labelKey: "compare.transmissio" },
+  { key: "transmission", labelKey: "compare.transmission" },
   { key: "mileage", labelKey: "compare.mileage" },
   { key: "color", labelKey: "compare.color" },
   { key: "engine", labelKey: "compare.engine" },
@@ -38,7 +38,7 @@ export default function Compare() {
       <SEO
         title="Taqqoslash — Hodiy Avto"
         description="Avtomobillarni taqqoslang"
-        url="https://hodiyavto.uz/compare"
+        url="/compare"
         image="/logo.png"
         type="website"
         locale="uz_UZ"

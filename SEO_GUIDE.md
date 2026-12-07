@@ -5,7 +5,7 @@
 ### 1. Dynamic Meta Tags (`src/seo/SEO.tsx`)
 - Automatically sets `document.title` per page
 - Manages `meta description`, Open Graph tags, Twitter Card tags
-- Adds `canonical` URL and `hreflang` alternates (uz-UZ, ru-RU, x-default)
+- Adds `canonical` URL and `hreflang` alternates (uz-UZ, x-default)
 - Used on: Home, Details, Contact, About, Favorites pages
 
 ### 2. Structured Data (`src/seo/schema.ts`)
@@ -13,10 +13,11 @@
 - **Car schema** — for each car detail page (brand, model, year, price, condition, mileage, etc.)
 - Injected as `<script type="application/ld+json">` in each page
 
-### 3. Sitemap (`public/sitemap.xml`)
+### 3. Sitemap (`api/sitemap.ts`)
+- Vercel'da `/sitemap.xml` orqali beriladi (`vercel.json` rewrite)
 - Lists all public pages with hreflang alternates
 - Includes priority and changefreq for each URL
-- Update `lastmod` when content changes
+- Sayt manzili `VITE_SITE_URL` orqali sozlanadi (default: `https://hodiy-avto.vercel.app`)
 
 ### 4. Robots.txt (`public/robots.txt`)
 - Allows all user agents to crawl public pages
@@ -72,14 +73,14 @@ Convert to Next.js for SSR/SSG:
 
 ### Option 4: Ping Services
 After deploying, ping search engines:
-- Google: `https://www.google.com/ping?sitemap=https://hodiyavto.uz/sitemap.xml`
-- Yandex: `https://yandex.com/ping?sitemap=https://hodiyavto.uz/sitemap.xml`
+- Google: `https://www.google.com/ping?sitemap=https://hodiy-avto.vercel.app/sitemap.xml`
+- Yandex: `https://yandex.com/ping?sitemap=https://hodiy-avto.vercel.app/sitemap.xml`
 
 ## GEO (Geotargeting) Setup
 
 ### Google Search Console
 1. Go to https://search.google.com/search-console/
-2. Add property: `https://hodiyavto.uz/`
+2. Add property: `https://hodiy-avto.vercel.app/`
 3. Submit sitemap.xml
 4. Set geographic target to Uzbekistan > Toshkent
 
@@ -97,8 +98,9 @@ After deploying, ping search engines:
 
 ### hreflang Implementation
 - `uz-UZ` — Uzbek version (primary)
-- `ru-RU` — Russian version (for CIS audience)
 - `x-default` — Default fallback
+
+> `ru-RU` hreflang faqat alohida ruscha domen/URL mavjud bo'lganda qo'shiladi. Hozircha sayt bitta domen va til almashtirgich orqali ishlaydi.
 
 ## Ongoing SEO Tasks
 

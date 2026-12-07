@@ -36,11 +36,13 @@ export default function CreditCalculator({ price, carType = "new" }: CreditCalcu
 
   const monthlyPayment = paymentType === "annuity" ? annuityPayment : differentiatedFirstPayment
 
-  const totalPayment = paymentType === "annuity" ? monthlyPayment * termMonths : 0
+  // Differensial to'lovda foiz har oy qoldiq qarzga hisoblanadi:
+  // loanAmount * monthlyRate * (termMonths + 1) / 2
   const totalInterest =
     paymentType === "annuity"
-      ? totalPayment - loanAmount
-      : differentiatedFirstPayment * termMonths - loanAmount
+      ? annuityPayment * termMonths - loanAmount
+      : (loanAmount * monthlyRate * (termMonths + 1)) / 2
+  const totalPayment = loanAmount + totalInterest
 
   const formatMoney = (value: number) =>
     new Intl.NumberFormat("uz-UZ", { maximumFractionDigits: 0 }).format(Math.round(value))

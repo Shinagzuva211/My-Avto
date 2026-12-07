@@ -6,11 +6,22 @@ import { CompareContext } from "./compare-context"
 export function CompareProvider({ children }: { children: ReactNode }) {
   const [compareList, setCompareList] = useState<Car[]>(() => {
     const stored = localStorage.getItem("compare")
-    return stored ? JSON.parse(stored) : []
+    if (!stored) return []
+    try {
+      const parsed = JSON.parse(stored)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      localStorage.removeItem("compare")
+      return []
+    }
   })
 
   useEffect(() => {
-    localStorage.setItem("compare", JSON.stringify(compareList))
+    try {
+      localStorage.setItem("compare", JSON.stringify(compareList))
+    } catch {
+      // localStorage to'la yoki mavjud emas — sahifa ishlashda davom etadi.
+    }
   }, [compareList])
 
   const toggleCompare = (car: Car) => {
@@ -22,9 +33,9 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  const isInCompare = (id: number) => compareList.some((c) => c.id === id)
+  const isInCompare = (id: number | string) => compareList.some((c) => c.id === id)
 
-  const removeFromCompare = (id: number) =>
+  const removeFromCompare = (id: number | string) =>
     setCompareList((prev) => prev.filter((c) => c.id !== id))
 
   const clearCompare = () => setCompareList([])
