@@ -309,6 +309,42 @@
   border-bottom: none;
 }
 
+/* ===== USERS ROW ACTIONS ===== */
+.user-row {
+  cursor: pointer;
+}
+
+.user-row.user-row-expanded td {
+  background: #f8f9ff;
+  border-bottom-color: transparent;
+}
+
+.user-actions-row td {
+  padding: 0;
+  border-bottom: none;
+}
+
+.user-actions-row:hover {
+  background: transparent;
+}
+
+.user-actions-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  padding: 0 24px;
+  transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.25s ease, padding 0.25s ease;
+}
+
+.user-actions-panel.open {
+  max-height: 72px;
+  opacity: 1;
+  transform: translateY(0);
+  padding: 0 24px 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
 .admin-table-img {
   width: 48px;
   height: 36px;
