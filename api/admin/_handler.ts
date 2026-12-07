@@ -108,6 +108,52 @@ function serializeBody(body: unknown): { body?: string; contentType?: string } {
   return { body: JSON.stringify(body), contentType: "application/json" };
 }
 
+// Auth servisi admin uchun JWT talab qiladi. Tokenni bir marta olamiz va muddati
+// tugaguncha jarayon ichida keshlaymiz (Vercel instansiyasi qayta ishga tushsa yangilanadi).
+const AUTH_TOKEN_FALLBACK_TTL_MS = 6 * 24 * 60 * 60 * 1000;
+const AUTH_TOKEN_SAFETY_MS = 60 * 1000;
+const authTokens = new Map<string, { token: string; expiresAt: number }>();
+
+function authTokenKey(base: string, env: ServerEnv): string {
+  return `${base.replace(/\/$/, "")}|${(env.ADMIN_EMAIL ?? "").trim().toLowerCase()}`;
+}
+
+function jwtExpiresAt(token: string): number {
+  try {
+    const segment = token.split(".")[1];
+    if (!segment) return 0;
+    const payload = JSON.parse(Buffer.from(segment, "base64url").toString("utf8")) as { exp?: unknown };
+    return typeof payload.exp === "number" ? payload.exp * 1000 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function getAuthToken(base: string, env: ServerEnv): Promise<string | null> {
+  const key = authTokenKey(base, env);
+  const cached = authTokens.get(key);
+  const now = Date.now();
+  if (cached && cached.expiresAt - AUTH_TOKEN_SAFETY_MS > now) return cached.token;
+
+  const email = env.ADMIN_EMAIL;
+  const password = env.ADMIN_PASSWORD;
+  if (!email || !password) return null;
+
+  const response = await fetch(`${base.replace(/\/$/, "")}/api/users/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!response.ok) return null;
+
+  const data = (await response.json().catch(() => null)) as { token?: unknown } | null;
+  if (!data || typeof data.token !== "string" || !data.token) return null;
+
+  const expiresAt = jwtExpiresAt(data.token) || now + AUTH_TOKEN_FALLBACK_TTL_MS;
+  authTokens.set(key, { token: data.token, expiresAt });
+  return data.token;
+}
+
 async function handleProxy(
   req: AdminRequest,
   env: ServerEnv,
@@ -120,22 +166,39 @@ async function handleProxy(
   const contentType = headerValue(req.headers?.["content-type"]);
   const payload = serializeBody(req.body);
   const method = req.method.toUpperCase();
-  const headers: Record<string, string> = {
-    Authorization: backendAuthorization(env),
-    Accept: "application/json",
-  };
+  const headers: Record<string, string> = { Accept: "application/json" };
   if (contentType) headers["Content-Type"] = contentType;
   else if (payload.contentType) headers["Content-Type"] = payload.contentType;
 
   const upstreamUrl = buildUpstreamUrl(base, segments, req.query);
+  const requestBody = method === "GET" || method === "HEAD" ? undefined : payload.body;
 
-  try {
+  const send = async (authorization: string) => {
     const upstream = await fetch(upstreamUrl, {
       method,
-      headers,
-      body: method === "GET" || method === "HEAD" ? undefined : payload.body,
+      headers: { ...headers, Authorization: authorization },
+      body: requestBody,
     });
-    const text = await upstream.text();
+    return { upstream, text: await upstream.text() };
+  };
+
+  try {
+    let authorization = backendAuthorization(env);
+    if (kind === "auth") {
+      const token = await getAuthToken(base, env);
+      if (!token) return json(502, { error: "auth_token_unavailable" });
+      authorization = `Bearer ${token}`;
+    }
+
+    let { upstream, text } = await send(authorization);
+
+    // Token eskirgan bo'lsa, yangisini olib bir marta qayta urinamiz.
+    if (kind === "auth" && upstream.status === 401) {
+      authTokens.delete(authTokenKey(base, env));
+      const token = await getAuthToken(base, env);
+      if (token) ({ upstream, text } = await send(`Bearer ${token}`));
+    }
+
     const responseHeaders: Record<string, string> = {
       "Content-Type": headerValue(upstream.headers.get("content-type") ?? undefined) || "application/json; charset=utf-8",
       "Cache-Control": "no-store",
