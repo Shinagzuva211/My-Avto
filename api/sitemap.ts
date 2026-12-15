@@ -1,7 +1,7 @@
 const SITE = (
   process.env.VITE_SITE_URL ||
   process.env.SITE_URL ||
-  "https://hodiy-avto.vercel.app"
+  "https://my-avto.vercel.app"
 ).replace(/\/$/, "");
 
 type Car = {

@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
-Sitemap: https://hodiy-avto.vercel.app/sitemap.xml
+Sitemap: https://my-avto.vercel.app/sitemap.xml
 
 User-agent: Yandex
 Allow: /
-Sitemap: https://hodiy-avto.vercel.app/sitemap.xml
+Sitemap: https://my-avto.vercel.app/sitemap.xml
 
 User-agent: Googlebot
 Allow: /

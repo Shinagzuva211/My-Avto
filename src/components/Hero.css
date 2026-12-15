@@ -3,15 +3,26 @@
    ============================================ */
 
 .background {
-  background: url('/bmw.webp') no-repeat;
+  /* Fon rasmi qizil-qora palitrada bo'lgani uchun urg'u ranglari ham
+     uning tusiga moslashtirildi: yorqin qizil matn/ikonka, to'q qizil tugma. */
+  --hero-accent: #ff5555;
+  --hero-accent-strong: #d11f1f;
+  --hero-accent-strong-hover: #b91616;
+  --hero-panel: rgba(30, 8, 12, 0.78);
+  --hero-muted: rgba(255, 255, 255, 0.78);
+
+  background-color: #18080b;
+  background-image: url('/public/bmw.webp');
+  background-repeat: no-repeat;
   background-size: cover;
+  background-position: center;
   height: 135vh;
 }
 
 .dream-title {
   width: 550px;
   font-size: 24px;
-  color: #ff2929;
+  color: var(--hero-accent);
   padding: 180px 0 20px;
 }
 
@@ -24,7 +35,7 @@
 }
 
 .hero-title span {
-  color: #ff2929;
+  color: var(--hero-accent);
 }
 
 .hero-text {
@@ -45,7 +56,7 @@
 .browse-btn button {
   width: 250px;
   height: 60px;
-  background-color: #ff2929;
+  background-color: var(--hero-accent-strong);
   border: none;
   border-radius: 8px;
   color: white;
@@ -55,6 +66,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: background-color linear .2s;
+}
+
+.browse-btn button:hover {
+  background-color: var(--hero-accent-strong-hover);
 }
 
 .browse-btn span {
@@ -78,7 +94,7 @@
 }
 
 .contact-btn button:hover {
-  border: 2px solid #ff2929;
+  border: 2px solid var(--hero-accent);
 }
 
 .contact-btn span {
@@ -86,14 +102,14 @@
 }
 
 .icon {
-  color: #ff2929;
+  color: var(--hero-accent);
   font-size: 40px;
   transition: transform linear .2s;
 }
 
 .static-panel {
   display: flex;
-  background-color: #000000a4;
+  background-color: var(--hero-panel);
   align-items: center;
   justify-content: space-around;
   border-radius: 10px;
@@ -125,10 +141,14 @@
   transition: text-shadow linear .2s;
 }
 
+.static-card p {
+  color: var(--hero-muted);
+}
+
 .line {
   width: 1px;
   height: 50px;
-  background-color: #8080808b;
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
 .hero-swiper-wrap {
@@ -159,14 +179,14 @@
 }
 
 .hero-swiper .swiper-pagination-bullet {
-  background: #ff29298f;
+  background: rgba(255, 85, 85, 0.55);
   opacity: 1;
   width: 8px;
   height: 8px;
 }
 
 .hero-swiper .swiper-pagination-bullet-active {
-  background: #ff2929;
+  background: var(--hero-accent);
   width: 22px;
   border-radius: 4px;
 }
