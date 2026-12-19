@@ -4,6 +4,14 @@ import { FaSave } from "react-icons/fa"
 import { useTranslation } from "react-i18next"
 import { fetchAdmin, adminProxy } from "../../utils/api"
 
+const PRESET_CAR_IMAGES = [
+  { id: "cobalt", label: "Chevrolet Cobalt", brand: "Chevrolet", model: "Cobalt", src: "/cars/cobalt.jpg" },
+  { id: "gentra", label: "Chevrolet Gentra", brand: "Chevrolet", model: "Gentra", src: "/cars/gentra.jpg" },
+  { id: "spark", label: "Chevrolet Spark", brand: "Chevrolet", model: "Spark", src: "/cars/spark.jpg" },
+  { id: "lacetti", label: "Chevrolet Lacetti", brand: "Chevrolet", model: "Lacetti", src: "/cars/lacetti.jpg" },
+  { id: "byd", label: "BYD Song Plus", brand: "BYD", model: "Song Plus", src: "/cars/byd.webp" },
+] as const
+
 export default function AddCar() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -25,8 +33,6 @@ export default function AddCar() {
     features: "",
   })
 
-  const [preview, setPreview] = useState<string | null>(null)
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target
     if (type === "number") {
@@ -36,32 +42,23 @@ export default function AddCar() {
     }
   }
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    if (!file.type.startsWith("image/")) {
-      alert(t("common.imageOnly"))
-      return
-    }
-
-    // Vercel funksiyalari uchun 4.5 MB cheklov bor; base64 ~33% kattalashadi.
-    if (file.size > 3 * 1024 * 1024) {
-      alert(t("common.maxSize"))
-      return
-    }
-
-    const reader = new FileReader()
-    reader.onloadend = () => {
-      const base64 = reader.result as string
-      setForm({ ...form, image: base64 })
-      setPreview(base64)
-    }
-    reader.readAsDataURL(file)
+  const handleSelectImage = (src: string) => {
+    const preset = PRESET_CAR_IMAGES.find((item) => item.src === src)
+    setForm((prev) => ({
+      ...prev,
+      image: src,
+      brand: prev.brand || preset?.brand || "",
+      model: prev.model || preset?.model || "",
+    }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    if (!form.image) {
+      alert("Iltimos, tayyor rasmlardan birini tanlang.")
+      return
+    }
 
     const featuresArray = form.features
       .split(",")
@@ -171,14 +168,52 @@ export default function AddCar() {
                 <option value="AWD">{t("car.driveAwd")}</option>
               </select>
             </div>
-            <div className="form-group">
-              <label>{t("car.image")} File</label>
-              <input type="file" name="image" accept="image/*" onChange={handleImageChange} required />
-              {preview && (
-                <div style={{ marginTop: "10px" }}>
-                  <img src={preview} alt="Preview" style={{ maxWidth: "200px", maxHeight: "150px", borderRadius: "8px", border: "1px solid #ddd" }} />
+            <div className="form-group" style={{ gridColumn: "1 / -1" }}>
+              <label>{t("car.image")}</label>
+              <p style={{ margin: "0 0 10px", color: "#666", fontSize: "13px" }}>
+                Tayyor rasmlardan birini tanlang (Cobalt, Gentra, Spark, Lacetti, BYD).
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
+                {PRESET_CAR_IMAGES.map((item) => {
+                  const selected = form.image === item.src
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectImage(item.src)}
+                      aria-pressed={selected}
+                      aria-label={item.label}
+                      style={{
+                        border: selected ? "2px solid #ff2929" : "1px solid #ddd",
+                        borderRadius: "10px",
+                        padding: "6px",
+                        background: selected ? "#fff5f5" : "#fff",
+                        cursor: "pointer",
+                        textAlign: "left",
+                      }}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.label}
+                        style={{ width: "100%", height: "135px", objectFit: "cover", borderRadius: "6px", display: "block" }}
+                      />
+                      <span style={{ display: "block", marginTop: "6px", fontSize: "13px", fontWeight: 600, color: "#1a1a2e" }}>
+                        {item.label}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+              {!form.image && (
+                <p style={{ marginTop: "10px", color: "#d32f2f", fontSize: "13px" }}>Rasm tanlanmagan.</p>
+              )}
+              {form.image && (
+                <div style={{ marginTop: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
+                  <img src={form.image} alt="Tanlangan rasm" style={{ width: "280px", height: "160px", objectFit: "cover", borderRadius: "8px", border: "1px solid #ddd" }} />
+                  <span style={{ fontSize: "13px", color: "#444" }}>Tanlangan: {PRESET_CAR_IMAGES.find((x) => x.src === form.image)?.label ?? "Rasm"}</span>
                 </div>
               )}
+              <input type="hidden" name="image" value={form.image} />
             </div>
             <div className="form-group" style={{ gridColumn: "1 / -1" }}>
               <label>{t("car.description")}</label>
