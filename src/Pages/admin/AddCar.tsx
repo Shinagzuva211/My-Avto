@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next"
 import { fetchAdmin, adminProxy } from "../../utils/api"
 
 const PRESET_CAR_IMAGES = [
-  { id: "cobalt", label: "Chevrolet Cobalt", brand: "Chevrolet", model: "Cobalt", src: "/cars/cobalt.jpg" },
-  { id: "gentra", label: "Chevrolet Gentra", brand: "Chevrolet", model: "Gentra", src: "/cars/gentra.jpg" },
-  { id: "spark", label: "Chevrolet Spark", brand: "Chevrolet", model: "Spark", src: "/cars/spark.jpg" },
-  { id: "lacetti", label: "Chevrolet Lacetti", brand: "Chevrolet", model: "Lacetti", src: "/cars/lacetti.jpg" },
+  { id: "cobalt", label: "Chevrolet Cobalt", brand: "Chevrolet", model: "Cobalt", src: "/cars/cobalt.webp" },
+  { id: "gentra", label: "Chevrolet Gentra", brand: "Chevrolet", model: "Gentra", src: "/cars/gentra.webp" },
+  { id: "spark", label: "Chevrolet Spark", brand: "Chevrolet", model: "Spark", src: "/cars/spark.webp" },
+  { id: "lacetti", label: "Chevrolet Lacetti", brand: "Chevrolet", model: "Lacetti", src: "/cars/lacetti.webp" },
   { id: "byd", label: "BYD Song Plus", brand: "BYD", model: "Song Plus", src: "/cars/byd.webp" },
 ] as const
 
