@@ -28,12 +28,12 @@ export default function Footer() {
                         <a href="#" aria-label="Telegram" className="social-link">
                             <FaTelegram />
                         </a>
-                        <a href="#" aria-label="Instagram" className="social-link">
+                        <a href="https://www.instagram.com/hodiy_avto/?hl=ru" aria-label="Instagram" className="social-link">
                             <FaInstagram />
                         </a>
-                        <a href="#" aria-label="Facebook" className="social-link">
+                        {/* <a href="#" aria-label="Facebook" className="social-link">
                             <FaFacebookF />
-                        </a>
+                        </a> */}
                     </div>
                 </div>
 

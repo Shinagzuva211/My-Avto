@@ -10,6 +10,8 @@ const PRESET_CAR_IMAGES = [
   { id: "spark", label: "Chevrolet Spark", brand: "Chevrolet", model: "Spark", src: "/cars/spark.webp" },
   { id: "lacetti", label: "Chevrolet Lacetti", brand: "Chevrolet", model: "Lacetti", src: "/cars/lacetti.webp" },
   { id: "byd", label: "BYD Song Plus", brand: "BYD", model: "Song Plus", src: "/cars/byd.webp" },
+  { id: "tracker2", label: "Chevrolet Tracker", brand: "Chevrolet", model: "Tracker", src: "/tracker2.webp" },
+  { id: "malibu2", label: "Chevrolet Malibu", brand: "Chevrolet", model: "Malibu", src: "/malibu2.webp" },
 ] as const
 
 export default function AddCar() {
@@ -170,47 +172,31 @@ export default function AddCar() {
             </div>
             <div className="form-group" style={{ gridColumn: "1 / -1" }}>
               <label>{t("car.image")}</label>
-              <p style={{ margin: "0 0 10px", color: "#666", fontSize: "13px" }}>
-                Tayyor rasmlardan birini tanlang (Cobalt, Gentra, Spark, Lacetti, BYD).
-              </p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px" }}>
-                {PRESET_CAR_IMAGES.map((item) => {
-                  const selected = form.image === item.src
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectImage(item.src)}
-                      aria-pressed={selected}
-                      aria-label={item.label}
-                      style={{
-                        border: selected ? "2px solid #ff2929" : "1px solid #ddd",
-                        borderRadius: "10px",
-                        padding: "6px",
-                        background: selected ? "#fff5f5" : "#fff",
-                        cursor: "pointer",
-                        textAlign: "left",
-                      }}
-                    >
-                      <img
-                        src={item.src}
-                        alt={item.label}
-                        style={{ width: "100%", height: "135px", objectFit: "cover", borderRadius: "6px", display: "block" }}
-                      />
-                      <span style={{ display: "block", marginTop: "6px", fontSize: "13px", fontWeight: 600, color: "#1a1a2e" }}>
-                        {item.label}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+              <select
+                value={form.image}
+                onChange={(e) => handleSelectImage(e.target.value)}
+                style={{ maxWidth: "400px" }}
+              >
+                <option value="">— Rasm tanlang —</option>
+                {PRESET_CAR_IMAGES.map((item) => (
+                  <option key={item.id} value={item.src}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
               {!form.image && (
-                <p style={{ marginTop: "10px", color: "#d32f2f", fontSize: "13px" }}>Rasm tanlanmagan.</p>
+                <p style={{ marginTop: "6px", color: "#d32f2f", fontSize: "13px" }}>Rasm tanlanmagan.</p>
               )}
               {form.image && (
-                <div style={{ marginTop: "12px", display: "flex", alignItems: "center", gap: "12px" }}>
-                  <img src={form.image} alt="Tanlangan rasm" style={{ width: "280px", height: "160px", objectFit: "cover", borderRadius: "8px", border: "1px solid #ddd" }} />
-                  <span style={{ fontSize: "13px", color: "#444" }}>Tanlangan: {PRESET_CAR_IMAGES.find((x) => x.src === form.image)?.label ?? "Rasm"}</span>
+                <div style={{ marginTop: "12px" }}>
+                  <img
+                    src={form.image}
+                    alt="Tanlangan rasm"
+                    style={{ width: "100%", maxWidth: "360px", height: "200px", objectFit: "cover", borderRadius: "10px", border: "2px solid #ff2929", display: "block" }}
+                  />
+                  <span style={{ display: "block", marginTop: "6px", fontSize: "13px", color: "#444" }}>
+                    Tanlangan: {PRESET_CAR_IMAGES.find((x) => x.src === form.image)?.label ?? "Rasm"}
+                  </span>
                 </div>
               )}
               <input type="hidden" name="image" value={form.image} />
